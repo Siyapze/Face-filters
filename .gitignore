@@ -1,0 +1,16 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+
+# IDE
+.idea/
+.vs/
+
+# Output
+*.jpg
+*.png
+
+# Other
+.zencoder/
+.zenflow/
