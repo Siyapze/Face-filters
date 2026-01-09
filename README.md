@@ -2,8 +2,6 @@
 
 A fun, real-time face filter application that uses your webcam to apply various visual effects and stickers to your face. Built with Python, OpenCV, and MediaPipe.
 
-![Example of a face filter](https://i.imgur.com/5lG4c4G.png)
-
 ## Features
 
 ### Face Filters
