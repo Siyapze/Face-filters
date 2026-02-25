@@ -187,6 +187,12 @@ def apply_color_tint_polygon(frame, poly_pts, tint_bgr=(0, 100, 200), alpha=0.25
 # New: simple skin smoothing within face polygon
 def apply_skin_smooth(frame, poly_pts, ksize=15, sigma_color=75, sigma_space=75):
     poly = np.array(poly_pts, dtype=np.int32)
+    mask = np.zeros(frame.shape[:2], dtype=np.uint8)
+    cv2.fillPoly(mask, [poly], 255)
+    smoothed = cv2.bilateralFilter(frame, ksize, sigma_color, sigma_space)
+    alpha = (mask.astype(float) / 255.0)[:, :, None]
+    frame = (alpha * smoothed + (1 - alpha) * frame).astype(np.uint8)
+    return frame
 
 # ----- main -----
 def main():
@@ -243,8 +249,8 @@ def main():
 
                 # 4) Color tint -> WHERE: apply_color_tint() on face rect
                 if do_tint:
-                    face_rect = bounding_rect_of_idxs(pts, FACE_OVAL_IDX, padding=20)
-                    frame = apply_color_tint(frame, face_rect, tint_bgr=(50, 0, 200), alpha=0.20)
+                    face_poly = pts[FACE_OVAL_IDX]
+                    frame = apply_color_tint_polygon(frame, face_poly, tint_bgr=(50, 0, 200), alpha=0.20)
 
                 # Draw landmarks / guides so kids see where things are applied
                 if show_landmarks:
