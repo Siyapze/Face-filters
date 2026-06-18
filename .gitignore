@@ -10,6 +10,8 @@ __pycache__/
 # Output
 *.jpg
 *.png
+!stickers/
+!stickers/*.png
 
 # Other
 .zencoder/

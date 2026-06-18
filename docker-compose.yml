@@ -1,0 +1,31 @@
+version: '3.9'
+
+services:
+  face-filters:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    environment:
+      - PYTHONUNBUFFERED=1
+    volumes:
+      - ./frontend:/app/frontend:ro
+      - ./backend:/app/backend:ro
+    networks:
+      - ff_net
+    restart: unless-stopped
+
+  proxy:
+    image: nginx:1.26-alpine
+    depends_on:
+      - face-filters
+    ports:
+      - "8000:80"
+    volumes:
+      - ./nginx/nginx.conf:/etc/nginx/nginx.conf:ro
+    networks:
+      - ff_net
+    restart: unless-stopped
+
+networks:
+  ff_net:
+    driver: bridge

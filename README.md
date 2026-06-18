@@ -21,37 +21,23 @@ A fun, real-time face filter application that uses your webcam to apply various 
 - Ears
 - Blush
 
-## How to Run
+## How to Run (Docker)
 
-1. **Clone the repository:**
-   ```bash
-   git clone <your-repository-url>
-   cd FaceFilter
-   ```
+Build and start the app (proxy + backend):
 
-2. **Install the dependencies:**
-   Make sure you have Python 3 installed.
-   ```bash
-   pip install -r requirements.txt
-   ```
+```bash
+docker compose up --build -d
 
-3. **Run the application:**
-   ```bash
-   python face_filters_2.py
-   ```
+# then open http://localhost:8000
+```
 
-## Controls
+Development notes:
+- Frontend: `frontend/`
+- Stickers: `frontend/stickers/` (SVG/PNG supported)
+- Backend: `backend/` (FastAPI)
 
-Use the following keys to interact with the application:
+To build and push the image:
 
-| Key     | Action                 |
-|---------|------------------------|
-| `1` - `7` | Toggle Face Filters    |
-| `s`     | Toggle Sunglasses      |
-| `h`     | Toggle Hat             |
-| `m`     | Toggle Mustache        |
-| `n`     | Toggle Nose            |
-| `e`     | Toggle Ears            |
-| `b`     | Toggle Blush           |
-| `SPACE` | Save a photo           |
-| `q`     | Quit the application   |
+```bash
+./build-and-publish.sh <your-repo>:tag
+```

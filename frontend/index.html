@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Face Filters Studio</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/face_mesh/face_mesh.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils/camera_utils.js"></script>
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body class="bg-slate-900 text-slate-100 antialiased">
+    <div class="mx-auto max-w-6xl p-6">
+      <header class="mb-6 flex items-center justify-between rounded-xl bg-gradient-to-r from-slate-800 to-slate-900/80 p-4 shadow-lg">
+        <div>
+          <h1 class="text-2xl font-semibold">Face Filters Studio</h1>
+          <p class="text-sm text-slate-400">Browser AR filters — MediaPipe + Canvas (client-side)</p>
+        </div>
+        <nav class="text-sm text-slate-400">Live demo · Creative tech portfolio</nav>
+      </header>
+
+      <main class="grid gap-6 lg:grid-cols-[1.6fr_0.9fr]">
+        <section class="rounded-xl bg-black/60 p-4 shadow-xl">
+          <div class="mb-3 flex items-center justify-between">
+            <div>
+              <h2 class="text-lg font-medium">Live Camera</h2>
+              <p class="text-xs text-slate-500">Allow camera access and use the controls to toggle filters.</p>
+            </div>
+            <div id="status" class="text-xs text-slate-400">Initializing...</div>
+          </div>
+
+          <div class="relative aspect-[16/10] w-full overflow-hidden rounded-lg border border-slate-700 bg-slate-800">
+            <video id="video" playsinline class="hidden"></video>
+            <canvas id="canvas" class="w-full h-full"></canvas>
+          </div>
+        </section>
+
+        <aside class="rounded-xl bg-slate-800/60 p-4 shadow-xl">
+          <h3 class="mb-3 text-md font-semibold">Filters</h3>
+          <div id="filters" class="flex flex-col gap-3">
+            <button data-filter="None" class="filter-btn px-3 py-2 rounded-md bg-slate-700 text-left">Normal</button>
+            <button data-filter="Cartoon" class="filter-btn px-3 py-2 rounded-md bg-slate-700 text-left">Cartoon</button>
+            <button data-filter="Glasses" class="filter-btn px-3 py-2 rounded-md bg-slate-700 text-left">Glasses</button>
+            <button data-filter="Hat" class="filter-btn px-3 py-2 rounded-md bg-slate-700 text-left">Hat</button>
+          </div>
+
+          <h3 class="mt-6 mb-3 text-md font-semibold">Stickers</h3>
+          <div id="stickers" class="flex flex-wrap gap-2">
+            <button data-sticker="sunglasses" class="sticker-btn px-3 py-2 rounded-md bg-slate-700 text-left">Sunglasses</button>
+            <button data-sticker="hat" class="sticker-btn px-3 py-2 rounded-md bg-slate-700 text-left">Hat</button>
+            <button data-sticker="mustache" class="sticker-btn px-3 py-2 rounded-md bg-slate-700 text-left">Mustache</button>
+            <button data-sticker="nose" class="sticker-btn px-3 py-2 rounded-md bg-slate-700 text-left">Nose</button>
+            <button data-sticker="ears" class="sticker-btn px-3 py-2 rounded-md bg-slate-700 text-left">Ears</button>
+            <button data-sticker="blush" class="sticker-btn px-3 py-2 rounded-md bg-slate-700 text-left">Blush</button>
+          </div>
+
+          <h3 class="mt-6 mb-3 text-md font-semibold">Snapshot</h3>
+          <button id="snapshot" class="w-full rounded-md bg-cyan-500 px-4 py-2 text-slate-900 font-semibold">Take Snapshot</button>
+        </aside>
+      </main>
+    </div>
+
+    <script src="/static/app.js"></script>
+  </body>
+</html>
